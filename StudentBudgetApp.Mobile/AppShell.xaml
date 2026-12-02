@@ -3,12 +3,23 @@
     x:Class="StudentBudgetApp.Mobile.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:local="clr-namespace:StudentBudgetApp.Mobile"
-    Title="StudentBudgetApp.Mobile">
+    xmlns:views="clr-namespace:StudentBudgetApp.Mobile.Views"
+    Title="StudentBudgetApp.Mobile"
+    Shell.BackgroundColor="#203B63"
+    Shell.ForegroundColor="White"
+    Shell.TitleColor="White"
+    Shell.TabBarBackgroundColor="#203B63"
+    Shell.TabBarForegroundColor="White"
+    Shell.TabBarTitleColor="White"
+    Shell.TabBarUnselectedColor="#A9B9D3">
 
-    <ShellContent
-        Title="Home"
-        ContentTemplate="{DataTemplate local:MainPage}"
-        Route="MainPage" />
+    <TabBar>
+
+        <ShellContent
+            Title="Dashboard"
+            ContentTemplate="{DataTemplate views:DashboardPage}"
+            Route="DashboardPage" />
+
+    </TabBar>
 
 </Shell>
