@@ -5,6 +5,7 @@ using CommunityToolkit.Mvvm.Input;
 using StudentBudgetApp.Core;
 using StudentBudgetApp.Mobile.Models;
 using StudentBudgetApp.Mobile.Services;
+using StudentBudgetApp.Mobile.Views;
 
 namespace StudentBudgetApp.Mobile.ViewModels;
 
@@ -89,7 +90,12 @@ public partial class DashboardViewModel : ObservableObject
 
         IsRefreshing = false;
     }
-
+   
+    [RelayCommand]
+    private async Task AddExpense()
+    {
+        await Shell.Current.GoToAsync(nameof(AddExpensePage));
+    }
     private static Color GetColor(string status)
     {
         if (status == "Over budget")

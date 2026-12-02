@@ -19,7 +19,11 @@
             Title="Dashboard"
             ContentTemplate="{DataTemplate views:DashboardPage}"
             Route="DashboardPage" />
-
+        
+        <ShellContent
+            Title="Expenses"
+            ContentTemplate="{DataTemplate views:ExpensesPage}"
+            Route="ExpensesPage" />
     </TabBar>
 
 </Shell>

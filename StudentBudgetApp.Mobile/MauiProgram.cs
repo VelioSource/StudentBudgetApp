@@ -23,8 +23,15 @@ namespace StudentBudgetApp.Mobile
 #endif
             //Singleton means only one is created, so every screen sees the same data. When an expense is added on one page and the dashboard sees it.
             builder.Services.AddSingleton<IDataStore, MockDataStore>();
+            
             builder.Services.AddTransient<DashboardViewModel>();
             builder.Services.AddTransient<DashboardPage>();
+
+            builder.Services.AddTransient<ExpensesViewModel>();
+            builder.Services.AddTransient<AddExpenseViewModel>();
+            builder.Services.AddTransient<ExpensesPage>();
+            builder.Services.AddTransient<AddExpensePage>();
+
             return builder.Build();
         }
     }

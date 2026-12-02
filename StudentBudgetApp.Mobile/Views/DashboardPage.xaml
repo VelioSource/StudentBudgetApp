@@ -199,6 +199,14 @@
                     TextColor="#777777"
                     FontSize="12" />
 
+                <Button
+                    Text="+ Add expense"
+                    BackgroundColor="#EF6C00"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Command="{Binding AddExpenseCommand}" />
+                
             </VerticalStackLayout>
 
         </ScrollView>

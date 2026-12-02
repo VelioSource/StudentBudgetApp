@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentBudgetApp.Mobile.ViewModels"
+    xmlns:converters="clr-namespace:StudentBudgetApp.Mobile.Converters"
+    x:Class="StudentBudgetApp.Mobile.Views.AddExpensePage"
+    x:DataType="vm:AddExpenseViewModel"
+    Title="{Binding PageTitle}"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <ContentPage.Resources>
+
+        <converters:CategoryColorConverter x:Key="CategoryColor" />
+
+        <Style x:Key="CategoryButton" TargetType="Button">
+            <Setter Property="TextColor" Value="#4E72A8" />
+            <Setter Property="BorderColor" Value="#4E72A8" />
+            <Setter Property="BorderWidth" Value="1" />
+            <Setter Property="CornerRadius" Value="10" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*">
+
+        <!-- Header -->
+        <Grid
+            Grid.Row="0"
+            HeightRequest="65"
+            Padding="20"
+            BackgroundColor="#203B63">
+
+            <Label
+                Text="{Binding PageTitle}"
+                TextColor="White"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center" />
+
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="18"
+                MaximumWidthRequest="500">
+
+                <!-- Amount -->
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Amount (EUR) *"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding AmountText}"
+                        Placeholder="For example: 4.50"
+                        Keyboard="Numeric"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                    <Label
+                        Text="{Binding AmountError}"
+                        TextColor="#C62828"
+                        FontSize="12" />
+
+                </VerticalStackLayout>
+
+                <!-- Category -->
+                <VerticalStackLayout Spacing="8">
+
+                    <Label
+                        Text="Category *"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Grid
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="Auto,Auto"
+                        ColumnSpacing="6"
+                        RowSpacing="6">
+
+                        <Button
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            Text="Groceries"
+                            Style="{StaticResource CategoryButton}"
+                            BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryColor}, ConverterParameter=Groceries}"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="Groceries" />
+
+                        <Button
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            Text="Housing"
+                            Style="{StaticResource CategoryButton}"
+                            BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryColor}, ConverterParameter=Housing}"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="Housing" />
+
+                        <Button
+                            Grid.Row="0"
+                            Grid.Column="2"
+                            Text="Study"
+                            Style="{StaticResource CategoryButton}"
+                            BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryColor}, ConverterParameter=Study}"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="Study" />
+
+                        <Button
+                            Grid.Row="1"
+                            Grid.Column="0"
+                            Text="Leisure"
+                            Style="{StaticResource CategoryButton}"
+                            BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryColor}, ConverterParameter=Leisure}"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="Leisure" />
+
+                        <Button
+                            Grid.Row="1"
+                            Grid.Column="1"
+                            Text="Transit"
+                            Style="{StaticResource CategoryButton}"
+                            BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryColor}, ConverterParameter=Transit}"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="Transit" />
+
+                        <Button
+                            Grid.Row="1"
+                            Grid.Column="2"
+                            Text="Other"
+                            Style="{StaticResource CategoryButton}"
+                            BackgroundColor="{Binding SelectedCategory, Converter={StaticResource CategoryColor}, ConverterParameter=Other}"
+                            Command="{Binding SelectCategoryCommand}"
+                            CommandParameter="Other" />
+
+                    </Grid>
+
+                    <Label
+                        Text="{Binding CategoryError}"
+                        TextColor="#C62828"
+                        FontSize="12" />
+
+                </VerticalStackLayout>
+
+                <!-- Date -->
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Date *"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <DatePicker
+                        Date="{Binding Date}"
+                        MaximumDate="{Binding MaxDate}"
+                        Format="dd/MM/yyyy"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                    <Label
+                        Text="{Binding DateError}"
+                        TextColor="#C62828"
+                        FontSize="12" />
+
+                </VerticalStackLayout>
+
+                <!-- Note -->
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Note (optional, max 100 characters)"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding Note}"
+                        Placeholder="For example: coffee"
+                        MaxLength="100"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                </VerticalStackLayout>
+
+                <Button
+                    Text="Save"
+                    BackgroundColor="#4E72A8"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Command="{Binding SaveCommand}" />
+
+                <Button
+                    Text="Cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="#4E72A8"
+                    Command="{Binding CancelCommand}" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>
