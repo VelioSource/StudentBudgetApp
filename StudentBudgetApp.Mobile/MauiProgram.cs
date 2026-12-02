@@ -1,4 +1,5 @@
 ﻿using Microsoft.Extensions.Logging;
+using StudentBudgetApp.Mobile.Services;
 
 namespace StudentBudgetApp.Mobile
 {
@@ -18,7 +19,8 @@ namespace StudentBudgetApp.Mobile
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-
+            //Singleton means only one is created, so every screen sees the same data. When an expense is added on one page and the dashboard sees it.
+            builder.Services.AddSingleton<IDataStore, MockDataStore>();
             return builder.Build();
         }
     }
