@@ -1,6 +1,49 @@
-@StudentBudgetApp.Api_HostAddress = http://localhost:5016
+@baseUrl = https://localhost:7240
 
-GET {{StudentBudgetApp.Api_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register (expected: 201)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
 
-###
+{
+  "name": "Velimir",
+  "email": "velimir@example.com",
+  "password": "student123"
+}
+
+### Register the same email again (expected: 409)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Velimir",
+  "email": "velimir@example.com",
+  "password": "student123"
+}
+
+### Weak password (expected: 400)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "email": "test@example.com",
+  "password": "abc"
+}
+
+### Log in (expected: 200 with a token)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "velimir@example.com",
+  "password": "student123"
+}
+
+### Wrong password (expected: 401)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "velimir@example.com",
+  "password": "wrong1234"
+}
