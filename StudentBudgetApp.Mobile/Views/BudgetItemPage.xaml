@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentBudgetApp.Mobile.ViewModels"
+    x:Class="StudentBudgetApp.Mobile.Views.BudgetItemPage"
+    x:DataType="vm:BudgetItemViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid
+            Grid.Row="0"
+            HeightRequest="65"
+            Padding="20"
+            BackgroundColor="#203B63">
+
+            <Label
+                Text="{Binding PageTitle}"
+                TextColor="White"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center" />
+
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="18"
+                MaximumWidthRequest="500">
+
+                <!-- Name -->
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="{Binding NameLabel}"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding Name}"
+                        Placeholder="Enter a name"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                    <Label
+                        Text="{Binding NameError}"
+                        TextColor="#C62828"
+                        FontSize="12" />
+
+                </VerticalStackLayout>
+
+                <!-- Amount -->
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Amount (EUR) *"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding AmountText}"
+                        Placeholder="For example: 50.00"
+                        Keyboard="Numeric"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                    <Label
+                        Text="{Binding AmountError}"
+                        TextColor="#C62828"
+                        FontSize="12" />
+
+                </VerticalStackLayout>
+
+                <!-- Start month -->
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Select a date in the start month *"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <DatePicker
+                        Date="{Binding StartMonth}"
+                        Format="MMMM yyyy"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                </VerticalStackLayout>
+
+                <!-- Repeat -->
+                <Grid ColumnDefinitions="*,Auto">
+
+                    <Label
+                        Grid.Column="0"
+                        Text="Repeats monthly"
+                        TextColor="#555555"
+                        VerticalTextAlignment="Center" />
+
+                    <Switch
+                        IsToggled="{Binding IsRepeating}"
+                        Grid.Column="1" />
+
+                </Grid>
+
+                <!-- Actions -->
+                <Button
+                    Text="Save"
+                    BackgroundColor="#4E72A8"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Command="{Binding SaveCommand}" />
+
+                <Button
+                    Text="Cancel"
+                    BackgroundColor="Transparent"
+                    TextColor="#4E72A8"
+                    Command="{Binding CancelCommand}" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

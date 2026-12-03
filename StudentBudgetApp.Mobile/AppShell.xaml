@@ -24,6 +24,12 @@
             Title="Expenses"
             ContentTemplate="{DataTemplate views:ExpensesPage}"
             Route="ExpensesPage" />
+        <ShellContent
+            Title="Budget"
+            ContentTemplate="{DataTemplate views:BudgetPage}"
+            Route="BudgetPage" />
+
     </TabBar>
+    
 
 </Shell>

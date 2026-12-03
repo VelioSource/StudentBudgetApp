@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentBudgetApp.Mobile.ViewModels"
+    xmlns:models="clr-namespace:StudentBudgetApp.Mobile.Models"
+    x:Class="StudentBudgetApp.Mobile.Views.BudgetPage"
+    x:DataType="vm:BudgetViewModel"
+    Title="{Binding MonthTitle}"
+    BackgroundColor="White">
+
+    <ContentPage.Resources>
+
+        <!-- One row for an income or a fixed cost, used by both lists -->
+        <DataTemplate x:Key="BudgetItemTemplate" x:DataType="models:BudgetItem">
+
+            <VerticalStackLayout Spacing="4">
+
+                <Grid
+                    ColumnDefinitions="*,Auto,Auto"
+                    ColumnSpacing="10">
+
+                    <Label
+                        Grid.Column="0"
+                        Text="{Binding Name}"
+                        TextColor="#222222"
+                        VerticalTextAlignment="Center" />
+
+                    <Label
+                        Grid.Column="1"
+                        Text="{Binding RepeatText}"
+                        TextColor="#777777"
+                        FontSize="12"
+                        VerticalTextAlignment="Center" />
+
+                    <Label
+                        Grid.Column="2"
+                        Text="{Binding Amount, StringFormat='{0:F2} EUR'}"
+                        TextColor="#222222"
+                        VerticalTextAlignment="Center" />
+
+                </Grid>
+
+                <HorizontalStackLayout
+                    Spacing="8"
+                    HorizontalOptions="End">
+
+                    <Button
+                        Text="Edit"
+                        BackgroundColor="Transparent"
+                        TextColor="#4E72A8"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BudgetViewModel}}, Path=EditItemCommand}"
+                        CommandParameter="{Binding .}" />
+
+                    <Button
+                        Text="Delete"
+                        BackgroundColor="Transparent"
+                        TextColor="#C62828"
+                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:BudgetViewModel}}, Path=DeleteItemCommand}"
+                        CommandParameter="{Binding .}" />
+
+                </HorizontalStackLayout>
+
+                <BoxView
+                    HeightRequest="1"
+                    Color="#EEEEEE" />
+
+            </VerticalStackLayout>
+
+        </DataTemplate>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+
+        <VerticalStackLayout
+            Padding="24"
+            Spacing="22"
+            MaximumWidthRequest="500">
+
+            <!-- Income -->
+            <VerticalStackLayout Spacing="12">
+
+                <Label
+                    Text="Income"
+                    TextColor="#203B63"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <VerticalStackLayout
+                    Spacing="12"
+                    BindableLayout.ItemsSource="{Binding Incomes}"
+                    BindableLayout.ItemTemplate="{StaticResource BudgetItemTemplate}" />
+
+                <Label
+                    Text="{Binding TotalIncome, StringFormat='Total income: {0:F2} EUR'}"
+                    TextColor="#555555"
+                    FontAttributes="Bold" />
+
+                <Button
+                    Text="+ Add income"
+                    BackgroundColor="Transparent"
+                    TextColor="#4E72A8"
+                    HorizontalOptions="Start"
+                    Command="{Binding AddIncomeCommand}" />
+
+            </VerticalStackLayout>
+
+            <BoxView
+                HeightRequest="1"
+                Color="#DDDDDD" />
+
+            <!-- Fixed costs -->
+            <VerticalStackLayout Spacing="12">
+
+                <Label
+                    Text="Fixed costs"
+                    TextColor="#203B63"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <VerticalStackLayout
+                    Spacing="12"
+                    BindableLayout.ItemsSource="{Binding FixedCosts}"
+                    BindableLayout.ItemTemplate="{StaticResource BudgetItemTemplate}" />
+
+                <Label
+                    Text="{Binding TotalFixedCosts, StringFormat='Total fixed costs: {0:F2} EUR'}"
+                    TextColor="#555555"
+                    FontAttributes="Bold" />
+
+                <Button
+                    Text="+ Add fixed cost"
+                    BackgroundColor="Transparent"
+                    TextColor="#4E72A8"
+                    HorizontalOptions="Start"
+                    Command="{Binding AddFixedCostCommand}" />
+
+            </VerticalStackLayout>
+
+            <BoxView
+                HeightRequest="1"
+                Color="#DDDDDD" />
+
+            <!-- Disposable budget -->
+            <Grid ColumnDefinitions="*,Auto">
+
+                <Label
+                    Grid.Column="0"
+                    Text="Disposable budget"
+                    TextColor="#222222"
+                    FontSize="17"
+                    FontAttributes="Bold" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding DisposableBudget, StringFormat='{0:F2} EUR'}"
+                    TextColor="#222222"
+                    FontSize="17"
+                    FontAttributes="Bold" />
+
+            </Grid>
+
+            <Label
+                Text="Example data — not connected to the API yet."
+                TextColor="#777777"
+                FontSize="12" />
+
+        </VerticalStackLayout>
+
+    </ScrollView>
+
+</ContentPage>

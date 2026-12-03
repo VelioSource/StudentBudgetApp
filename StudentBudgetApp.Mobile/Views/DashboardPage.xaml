@@ -28,11 +28,23 @@
                     BackgroundColor="#FFEBEE"
                     Padding="12">
 
-                    <Label
-                        Text="{Binding Message}"
-                        TextColor="#C62828"
-                        FontAttributes="Bold"
-                        HorizontalTextAlignment="Center" />
+                    <VerticalStackLayout Spacing="8">
+
+                        <Label
+                            Text="{Binding Message}"
+                            TextColor="#C62828"
+                            FontAttributes="Bold"
+                            HorizontalTextAlignment="Center" />
+
+                        <Button
+                            Text="+ Add income"
+                            IsVisible="{Binding HasNoIncome}"
+                            BackgroundColor="#4E72A8"
+                            TextColor="White"
+                            CornerRadius="8"
+                            Command="{Binding AddIncomeCommand}" />
+
+                    </VerticalStackLayout>
 
                 </Border>
 

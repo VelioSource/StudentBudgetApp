@@ -9,6 +9,7 @@ namespace StudentBudgetApp.Mobile
             InitializeComponent();
 
             Routing.RegisterRoute(nameof(AddExpensePage), typeof(AddExpensePage));
+            Routing.RegisterRoute(nameof(BudgetItemPage), typeof(BudgetItemPage));
         }
     }
 }

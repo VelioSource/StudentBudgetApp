@@ -32,6 +32,11 @@ namespace StudentBudgetApp.Mobile
             builder.Services.AddTransient<ExpensesPage>();
             builder.Services.AddTransient<AddExpensePage>();
 
+            builder.Services.AddTransient<BudgetViewModel>();
+            builder.Services.AddTransient<BudgetItemViewModel>();
+            builder.Services.AddTransient<BudgetPage>();
+            builder.Services.AddTransient<BudgetItemPage>();
+
             return builder.Build();
         }
     }

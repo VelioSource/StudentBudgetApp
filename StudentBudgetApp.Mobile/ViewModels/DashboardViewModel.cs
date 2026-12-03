@@ -58,6 +58,9 @@ public partial class DashboardViewModel : ObservableObject
     private bool hasMessage;
 
     [ObservableProperty]
+    private bool hasNoIncome;
+
+    [ObservableProperty]
     private bool isRefreshing;
 
     public ObservableCollection<CategorySpending> Categories { get; } = new();
@@ -81,6 +84,7 @@ public partial class DashboardViewModel : ObservableObject
         TodayColor = GetColor(budget.TodayStatus);
         Message = budget.Message;
         HasMessage = budget.Message != "";
+        HasNoIncome = budget.Income <= 0;
 
         Categories.Clear();
         foreach (CategorySpending category in dashboard.Categories)
@@ -95,6 +99,12 @@ public partial class DashboardViewModel : ObservableObject
     private async Task AddExpense()
     {
         await Shell.Current.GoToAsync(nameof(AddExpensePage));
+    }
+
+    [RelayCommand]
+    private async Task AddIncome()
+    {
+        await Shell.Current.GoToAsync($"{nameof(BudgetItemPage)}?isIncome=true");
     }
     private static Color GetColor(string status)
     {
