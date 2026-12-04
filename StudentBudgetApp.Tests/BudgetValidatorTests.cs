@@ -32,4 +32,19 @@ public class BudgetValidatorTests
 
         Assert.False(isValid);
     }
+
+    [Theory]
+    [InlineData(4.50, true)]
+    [InlineData(0.01, true)]
+    [InlineData(10000, true)]
+    [InlineData(0, false)]
+    [InlineData(-1, false)]
+    [InlineData(10000.01, false)]
+    [InlineData(4.505, false)]
+    public void IsValidAmount_FollowsBR03(double amount, bool expected)
+    {
+        bool isValid = BudgetValidator.IsValidAmount((decimal)amount);
+
+        Assert.Equal(expected, isValid);
+    }
 }
