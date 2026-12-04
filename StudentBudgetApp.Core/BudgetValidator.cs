@@ -37,4 +37,9 @@ public static class BudgetValidator
 
         return amount > 0 && amount <= 10000;
     }
+    // BR-03: more than 0, at most 10,000.00 and at most 2 decimals
+    public static bool IsValidAmount(decimal amount)
+    {
+        return amount > 0 && amount <= 10000 && decimal.Round(amount, 2) == amount;
+    }
 }

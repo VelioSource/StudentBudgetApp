@@ -1,36 +1,7 @@
 @baseUrl = https://localhost:7240
 
-### Register (expected: 201)
-POST {{baseUrl}}/api/auth/register
-Content-Type: application/json
-
-{
-  "name": "Velimir",
-  "email": "velimir@example.com",
-  "password": "student123"
-}
-
-### Register the same email again (expected: 409)
-POST {{baseUrl}}/api/auth/register
-Content-Type: application/json
-
-{
-  "name": "Velimir",
-  "email": "velimir@example.com",
-  "password": "student123"
-}
-
-### Weak password (expected: 400)
-POST {{baseUrl}}/api/auth/register
-Content-Type: application/json
-
-{
-  "name": "Test",
-  "email": "test@example.com",
-  "password": "abc"
-}
-
-### Log in (expected: 200 with a token)
+### Log in as Velimir (from step 7.2)
+# @name login
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
@@ -39,11 +10,109 @@ Content-Type: application/json
   "password": "student123"
 }
 
-### Wrong password (expected: 401)
+### Without a token (expected: 401)
+GET {{baseUrl}}/api/expenses
+
+### Add an expense (expected: 201)
+POST {{baseUrl}}/api/expenses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "amount": 4.50,
+  "category": "Leisure",
+  "date": "2026-12-01",
+  "note": "Coffee"
+}
+
+### Add another (expected: 201)
+POST {{baseUrl}}/api/expenses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "amount": 28.40,
+  "category": "Groceries",
+  "date": "2026-12-02"
+}
+
+### Date in the future (expected: 400)
+POST {{baseUrl}}/api/expenses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "amount": 4.50,
+  "category": "Leisure",
+  "date": "2030-01-01"
+}
+
+### Three decimals and no category (expected: 400 with two messages)
+POST {{baseUrl}}/api/expenses
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "amount": 4.505,
+  "date": "2026-12-01"
+}
+
+### List December (expected: 200 with total, perCategory, items)
+GET {{baseUrl}}/api/expenses?month=2026-12
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Only Leisure
+GET {{baseUrl}}/api/expenses?month=2026-12&category=Leisure
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Get one (change 1 to an id from the list)
+GET {{baseUrl}}/api/expenses/1
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Change it (expected: 200)
+PUT {{baseUrl}}/api/expenses/1
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "amount": 3.50,
+  "category": "Leisure",
+  "date": "2026-12-01",
+  "note": "Small coffee"
+}
+
+### Register a second student (201, or 409 if you already did)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Simona",
+  "email": "simona@example.com",
+  "password": "student456"
+}
+
+### Log in as the second student
+# @name login2
 POST {{baseUrl}}/api/auth/login
 Content-Type: application/json
 
 {
-  "email": "velimir@example.com",
-  "password": "wrong1234"
+  "email": "simona@example.com",
+  "password": "student456"
 }
+
+### Second student tries Velimir's expense (expected: 404, risk S-01)
+GET {{baseUrl}}/api/expenses/1
+Authorization: Bearer {{login2.response.body.$.token}}
+
+### Second student tries to delete it (expected: 404)
+DELETE {{baseUrl}}/api/expenses/1
+Authorization: Bearer {{login2.response.body.$.token}}
+
+### Velimir deletes it (expected: 204)
+DELETE {{baseUrl}}/api/expenses/1
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Get it again (expected: 404 "This expense no longer exists")
+GET {{baseUrl}}/api/expenses/1
+Authorization: Bearer {{login.response.body.$.token}}
