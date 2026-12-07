@@ -117,15 +117,21 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
             Note = (Note ?? "").Trim()
         };
 
+        bool saved;
+
         if (_expenseId == 0)
         {
-            await _dataStore.AddExpenseAsync(expense);
-            await Shell.Current.DisplayAlert("Expense saved", "The expense was added to the mock data.", "OK");
+            saved = await _dataStore.AddExpenseAsync(expense);
         }
         else
         {
-            await _dataStore.UpdateExpenseAsync(expense);
-            await Shell.Current.DisplayAlert("Expense updated", "Your changes were saved in the mock data.", "OK");
+            saved = await _dataStore.UpdateExpenseAsync(expense);
+        }
+
+        // NFR-09: when saving fails, the typed input stays in the form
+        if (!saved)
+        {
+            return;
         }
 
         await Shell.Current.GoToAsync("..");

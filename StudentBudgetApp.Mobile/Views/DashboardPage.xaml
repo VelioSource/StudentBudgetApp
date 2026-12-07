@@ -206,10 +206,6 @@
 
                 </VerticalStackLayout>
 
-                <Label
-                    Text="Example data — not connected to the API yet."
-                    TextColor="#777777"
-                    FontSize="12" />
 
                 <Button
                     Text="+ Add expense"

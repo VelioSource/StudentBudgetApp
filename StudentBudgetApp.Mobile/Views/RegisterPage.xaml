@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8" ?>
+
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:StudentBudgetApp.Mobile.ViewModels"
+    x:Class="StudentBudgetApp.Mobile.Views.RegisterPage"
+    x:DataType="vm:RegisterViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="White">
+
+    <Grid RowDefinitions="Auto,*">
+
+        <Grid
+            Grid.Row="0"
+            HeightRequest="65"
+            Padding="20"
+            BackgroundColor="#203B63">
+
+            <Label
+                Text="Create an account"
+                TextColor="White"
+                FontSize="20"
+                FontAttributes="Bold"
+                HorizontalTextAlignment="Center"
+                VerticalTextAlignment="Center" />
+
+        </Grid>
+
+        <ScrollView Grid.Row="1">
+
+            <VerticalStackLayout
+                Padding="24"
+                Spacing="18"
+                MaximumWidthRequest="500">
+
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Name"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding Name}"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Email"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding Email}"
+                        Keyboard="Email"
+                        Placeholder="name@example.com"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Password (at least 8 characters, 1 letter and 1 digit)"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding Password}"
+                        IsPassword="True"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                </VerticalStackLayout>
+
+                <VerticalStackLayout Spacing="4">
+
+                    <Label
+                        Text="Repeat password"
+                        TextColor="#555555"
+                        FontSize="14" />
+
+                    <Entry
+                        Text="{Binding RepeatPassword}"
+                        IsPassword="True"
+                        TextColor="#222222"
+                        BackgroundColor="#F5F5F5" />
+
+                </VerticalStackLayout>
+
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    TextColor="#C62828"
+                    FontSize="13" />
+
+                <ActivityIndicator
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="#4E72A8" />
+
+                <Button
+                    Text="Register"
+                    BackgroundColor="#4E72A8"
+                    TextColor="White"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    Command="{Binding RegisterCommand}" />
+
+                <Button
+                    Text="Back to log in"
+                    BackgroundColor="Transparent"
+                    TextColor="#4E72A8"
+                    Command="{Binding BackToLoginCommand}" />
+
+            </VerticalStackLayout>
+
+        </ScrollView>
+
+    </Grid>
+
+</ContentPage>

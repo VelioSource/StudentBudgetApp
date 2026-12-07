@@ -61,7 +61,7 @@ public partial class BudgetItemViewModel : ObservableObject, IQueryAttributable
 
         _itemId = int.Parse(query["id"].ToString()!);
 
-        BudgetItem? item = await _dataStore.GetBudgetItemAsync(_itemId);
+        BudgetItem? item = await _dataStore.GetBudgetItemAsync(_isIncome, _itemId);
 
         if (item == null)
         {
@@ -110,13 +110,20 @@ public partial class BudgetItemViewModel : ObservableObject, IQueryAttributable
             StartMonth = new DateTime(StartMonth.Year, StartMonth.Month, 1)
         };
 
+        bool saved;
+
         if (_itemId == 0)
         {
-            await _dataStore.AddBudgetItemAsync(item);
+            saved = await _dataStore.AddBudgetItemAsync(item);
         }
         else
         {
-            await _dataStore.UpdateBudgetItemAsync(item);
+            saved = await _dataStore.UpdateBudgetItemAsync(item);
+        }
+
+        if (!saved)
+        {
+            return;
         }
 
         await Shell.Current.GoToAsync("..");

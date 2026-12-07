@@ -89,7 +89,15 @@ public partial class BudgetViewModel : ObservableObject
             return;
         }
 
-        await _dataStore.DeleteBudgetItemAsync(item.Id);
+        await _dataStore.DeleteBudgetItemAsync(item);
         await Load();
+    }
+
+    // FR-02: log out deletes the saved login token (Design 3.2)
+    [RelayCommand]
+    private async Task Logout()
+    {
+        await _dataStore.LogoutAsync();
+        await Shell.Current.GoToAsync("//LoginPage");
     }
 }

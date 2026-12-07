@@ -162,10 +162,14 @@
 
             </Grid>
 
-            <Label
-                Text="Example data — not connected to the API yet."
-                TextColor="#777777"
-                FontSize="12" />
+            <Button
+                Text="Log out"
+                BackgroundColor="Transparent"
+                TextColor="#C62828"
+                BorderColor="#C62828"
+                BorderWidth="1"
+                CornerRadius="8"
+                Command="{Binding LogoutCommand}" />
 
         </VerticalStackLayout>
 

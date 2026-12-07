@@ -68,7 +68,14 @@ public partial class DashboardViewModel : ObservableObject
     [RelayCommand]
     private async Task Load()
     {
-        DashboardData dashboard = await _dataStore.GetDashboardAsync();
+        DashboardData? dashboard = await _dataStore.GetDashboardAsync();
+
+        if (dashboard == null)
+        {
+            IsRefreshing = false;
+            return;
+        }
+
         BudgetResult budget = dashboard.Budget;
 
         MonthTitle = "Dashboard - " + AppDate.Today.ToString("MMM yyyy", CultureInfo.InvariantCulture);

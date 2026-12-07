@@ -35,7 +35,28 @@ public class MockDataStore : IDataStore
         AddExpense(40.00m, Category.Groceries, new DateTime(2026, 9, 20), "Supermarket");
     }
 
-    public Task<DashboardData> GetDashboardAsync()
+    // The mock store does not need a login
+    public Task<string?> LoginAsync(string email, string password)
+    {
+        return Task.FromResult<string?>(null);
+    }
+
+    public Task<string?> RegisterAsync(string name, string email, string password)
+    {
+        return Task.FromResult<string?>(null);
+    }
+
+    public Task LogoutAsync()
+    {
+        return Task.CompletedTask;
+    }
+
+    public Task<bool> IsLoggedInAsync()
+    {
+        return Task.FromResult(true);
+    }
+
+    public Task<DashboardData?> GetDashboardAsync()
     {
         DateTime today = AppDate.Today;
 
@@ -74,7 +95,7 @@ public class MockDataStore : IDataStore
 
         dashboard.Categories = categories;
 
-        return Task.FromResult(dashboard);
+        return Task.FromResult<DashboardData?>(dashboard);
     }
 
     public Task<List<Expense>> GetExpensesAsync(DateTime month, Category? category)
@@ -94,14 +115,14 @@ public class MockDataStore : IDataStore
         return Task.FromResult(expense);
     }
 
-    public Task AddExpenseAsync(Expense expense)
+    public Task<bool> AddExpenseAsync(Expense expense)
     {
         expense.Id = _nextId++;
         _expenses.Add(expense);
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
-    public Task UpdateExpenseAsync(Expense expense)
+    public Task<bool> UpdateExpenseAsync(Expense expense)
     {
         int index = _expenses.FindIndex(e => e.Id == expense.Id);
 
@@ -110,13 +131,13 @@ public class MockDataStore : IDataStore
             _expenses[index] = expense;
         }
 
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
-    public Task DeleteExpenseAsync(int id)
+    public Task<bool> DeleteExpenseAsync(int id)
     {
         _expenses.RemoveAll(e => e.Id == id);
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
     public Task<List<BudgetItem>> GetBudgetItemsAsync(bool isIncome, DateTime month)
@@ -124,26 +145,26 @@ public class MockDataStore : IDataStore
         return Task.FromResult(GetItemsForMonth(isIncome, month));
     }
 
-    public Task<BudgetItem?> GetBudgetItemAsync(int id)
+    public Task<BudgetItem?> GetBudgetItemAsync(bool isIncome, int id)
     {
-        BudgetItem? item = _budgetItems.FirstOrDefault(i => i.Id == id);
+        BudgetItem? item = _budgetItems.FirstOrDefault(i => i.Id == id && i.IsIncome == isIncome);
         return Task.FromResult(item);
     }
 
-    public Task AddBudgetItemAsync(BudgetItem item)
+    public Task<bool> AddBudgetItemAsync(BudgetItem item)
     {
         item.Id = _nextId++;
         _budgetItems.Add(item);
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
-    public Task UpdateBudgetItemAsync(BudgetItem item)
+    public Task<bool> UpdateBudgetItemAsync(BudgetItem item)
     {
         BudgetItem? oldItem = _budgetItems.FirstOrDefault(i => i.Id == item.Id);
 
         if (oldItem == null)
         {
-            return Task.CompletedTask;
+            return Task.FromResult(false);
         }
 
         DateTime thisMonth = AppDate.ThisMonth;
@@ -170,31 +191,31 @@ public class MockDataStore : IDataStore
             oldItem.StartMonth = item.StartMonth;
         }
 
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
-    public Task DeleteBudgetItemAsync(int id)
+    public Task<bool> DeleteBudgetItemAsync(BudgetItem item)
     {
-        BudgetItem? item = _budgetItems.FirstOrDefault(i => i.Id == id);
+        BudgetItem? existing = _budgetItems.FirstOrDefault(i => i.Id == item.Id);
 
-        if (item == null)
+        if (existing == null)
         {
-            return Task.CompletedTask;
+            return Task.FromResult(false);
         }
 
         DateTime thisMonth = AppDate.ThisMonth;
 
         // BR-13: earlier months keep the item
-        if (item.IsRepeating && item.StartMonth < thisMonth)
+        if (existing.IsRepeating && existing.StartMonth < thisMonth)
         {
-            item.EndMonth = thisMonth.AddMonths(-1);
+            existing.EndMonth = thisMonth.AddMonths(-1);
         }
         else
         {
-            _budgetItems.Remove(item);
+            _budgetItems.Remove(existing);
         }
 
-        return Task.CompletedTask;
+        return Task.FromResult(true);
     }
 
     private List<BudgetItem> GetItemsForMonth(bool isIncome, DateTime month)

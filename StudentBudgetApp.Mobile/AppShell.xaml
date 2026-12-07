@@ -11,7 +11,14 @@
     Shell.TabBarBackgroundColor="#203B63"
     Shell.TabBarForegroundColor="White"
     Shell.TabBarTitleColor="White"
-    Shell.TabBarUnselectedColor="#A9B9D3">
+    Shell.TabBarUnselectedColor="#A9B9D3"
+    Shell.FlyoutBehavior="Disabled">
+
+    <!-- Design 4.2: the app starts on Login; with a saved login it goes to the Dashboard -->
+    <ShellContent
+        Title="Log in"
+        ContentTemplate="{DataTemplate views:LoginPage}"
+        Route="LoginPage" />
 
     <TabBar>
 
