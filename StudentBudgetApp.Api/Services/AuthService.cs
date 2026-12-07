@@ -14,11 +14,13 @@ public class AuthService : IAuthService
     private readonly IUserRepository _userRepository;
     private readonly IConfiguration _configuration;
     private readonly PasswordHasher<User> _passwordHasher = new();
+    private readonly ILogger<AuthService> _logger;
 
-    public AuthService(IUserRepository userRepository, IConfiguration configuration)
+    public AuthService(IUserRepository userRepository, IConfiguration configuration, ILogger<AuthService> logger)
     {
         _userRepository = userRepository;
         _configuration = configuration;
+        _logger = logger;
     }
 
     public async Task<UserResponse?> RegisterAsync(RegisterRequest request)
@@ -39,6 +41,7 @@ public class AuthService : IAuthService
         user.PasswordHash = _passwordHasher.HashPassword(user, request.Password);
 
         await _userRepository.AddAsync(user);
+        _logger.LogInformation("User {UserId} registered", user.Id);
 
         return new UserResponse
         {
@@ -56,6 +59,7 @@ public class AuthService : IAuthService
 
         if (user == null)
         {
+            _logger.LogWarning("Failed login attempt");
             return null;
         }
 
@@ -63,9 +67,12 @@ public class AuthService : IAuthService
 
         if (result == PasswordVerificationResult.Failed)
         {
+            _logger.LogWarning("Failed login attempt");
             return null;
         }
 
+   
+        _logger.LogInformation("User {UserId} logged in", user.Id);
         DateTime expiresAt = DateTime.UtcNow.AddDays(7);
 
         return new LoginResponse

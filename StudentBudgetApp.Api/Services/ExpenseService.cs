@@ -9,10 +9,12 @@ namespace StudentBudgetApp.Api.Services;
 public class ExpenseService : IExpenseService
 {
     private readonly IExpenseRepository _expenseRepository;
+    private readonly ILogger<ExpenseService> _logger;
 
-    public ExpenseService(IExpenseRepository expenseRepository)
+    public ExpenseService(IExpenseRepository expenseRepository, ILogger<ExpenseService> logger)
     {
         _expenseRepository = expenseRepository;
+        _logger = logger;
     }
 
     public Dictionary<string, string> Validate(ExpenseRequest request)
@@ -73,6 +75,7 @@ public class ExpenseService : IExpenseService
         CopyValues(request, expense);
 
         await _expenseRepository.AddAsync(expense);
+        _logger.LogInformation("Expense {ExpenseId} created for user {UserId}", expense.Id, userId);
 
         return ToResponse(expense);
     }
@@ -88,6 +91,7 @@ public class ExpenseService : IExpenseService
 
         CopyValues(request, expense);
         await _expenseRepository.SaveAsync();
+        _logger.LogInformation("Expense {ExpenseId} updated for user {UserId}", expense.Id, userId);
 
         return ToResponse(expense);
     }
@@ -102,6 +106,7 @@ public class ExpenseService : IExpenseService
         }
 
         await _expenseRepository.DeleteAsync(expense);
+        _logger.LogInformation("Expense {ExpenseId} deleted for user {UserId}", expense.Id, userId);
 
         return true;
     }

@@ -1,4 +1,5 @@
 using System.Text;
+using System.Text.Json.Serialization;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -6,16 +7,30 @@ using Microsoft.IdentityModel.Tokens;
 using StudentBudgetApp.Api.Data;
 using StudentBudgetApp.Api.Repositories;
 using StudentBudgetApp.Api.Services;
-using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Structured logging as JSON (Design 3.1)
+builder.Logging.ClearProviders();
+builder.Logging.AddJsonConsole();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options => options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
 builder.Services.AddOpenApi();
 
-builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+// Errors use ProblemDetails without stack traces (Design 3.1, risk S-11)
+builder.Services.AddProblemDetails();
+
+if (builder.Environment.IsEnvironment("Testing"))
+{
+    // Integration tests use a temporary database in memory
+    builder.Services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("TestDb"));
+}
+else
+{
+    builder.Services.AddDbContext<AppDbContext>(options =>
+        options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+}
 
 // Layers (Design 3.1): one per HTTP request
 builder.Services.AddScoped<IUserRepository, UserRepository>();
@@ -54,6 +69,9 @@ builder.Services.AddAuthorization(options =>
 
 var app = builder.Build();
 
+// Unexpected errors: logged, and the app gets a 500 ProblemDetails without details
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi().AllowAnonymous();
@@ -67,3 +85,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// Lets the integration tests start the API
+public partial class Program { }
