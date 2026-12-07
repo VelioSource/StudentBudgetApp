@@ -1,0 +1,15 @@
+flowchart TB
+    views["<b>Views</b><br/>XAML pages"]
+    viewmodels["<b>ViewModels</b>"]
+    store["<b>IDataStore</b>"]
+    apistore["<b>ApiDataStore</b>"]
+    mockstore["<b>MockDataStore</b>"]
+    core["<b>Core</b><br/>validation"]
+    api["Web API"]
+
+    views -- "bindings and commands" --> viewmodels
+    viewmodels --> store
+    viewmodels --> core
+    store --> apistore
+    store -.-> mockstore
+    apistore -- "HTTPS" --> api

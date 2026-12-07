@@ -1,0 +1,13 @@
+flowchart TB
+    student["<b>Student</b>"]
+    mobile["<b>Mobile app</b><br/>.NET MAUI"]
+    api["<b>Web API</b><br/>ASP.NET Core in Docker"]
+    db[("<b>Database</b><br/>Azure SQL")]
+    kv["<b>Key Vault</b><br/>secrets"]
+    logs["<b>Log Analytics</b><br/>logs"]
+
+    student -- "uses" --> mobile
+    mobile -- "HTTPS + JWT" --> api
+    api -- "EF Core" --> db
+    api -- "reads secrets" --> kv
+    api -- "writes logs" --> logs

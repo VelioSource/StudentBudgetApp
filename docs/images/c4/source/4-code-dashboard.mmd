@@ -1,0 +1,22 @@
+classDiagram
+    class DashboardController {
+        +Get()
+    }
+    class DashboardService {
+        +GetAsync(userId)
+    }
+    class BudgetCalculator {
+        +Calculate()
+        +RoundDown()
+        +GetStatus()
+    }
+    class BudgetResult {
+        +decimal Remaining
+        +decimal DailyLimit
+        +decimal LeftToday
+        +decimal WeeklyLimit
+    }
+
+    DashboardController --> DashboardService
+    DashboardService --> BudgetCalculator
+    BudgetCalculator --> BudgetResult

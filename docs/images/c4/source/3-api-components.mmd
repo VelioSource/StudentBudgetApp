@@ -1,0 +1,15 @@
+flowchart TB
+    mobile["Mobile app"]
+    controllers["<b>Controllers</b><br/>Auth, Expenses, Incomes,<br/>FixedCosts, Dashboard"]
+    services["<b>Services</b><br/>business rules"]
+    repositories["<b>Repositories</b><br/>read and save data"]
+    core["<b>Core</b><br/>BudgetCalculator, BudgetValidator"]
+    context["<b>AppDbContext</b><br/>EF Core"]
+    db[("Database")]
+
+    mobile --> controllers
+    controllers --> services
+    services --> repositories
+    services --> core
+    repositories --> context
+    context --> db

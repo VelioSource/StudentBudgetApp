@@ -1,0 +1,32 @@
+classDiagram
+    class ExpensesController {
+        +GetForMonth()
+        +GetById()
+        +Create()
+        +Update()
+        +Delete()
+    }
+    class IExpenseService {
+        <<interface>>
+    }
+    class ExpenseService
+    class IExpenseRepository {
+        <<interface>>
+    }
+    class ExpenseRepository
+    class AppDbContext
+    class Expense {
+        +int Id
+        +int UserId
+        +decimal Amount
+        +Category Category
+        +DateTime Date
+        +string Note
+    }
+
+    ExpensesController --> IExpenseService
+    IExpenseService <|.. ExpenseService
+    ExpenseService --> IExpenseRepository
+    IExpenseRepository <|.. ExpenseRepository
+    ExpenseRepository --> AppDbContext
+    AppDbContext --> Expense

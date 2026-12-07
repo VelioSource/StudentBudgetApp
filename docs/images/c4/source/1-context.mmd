@@ -1,0 +1,6 @@
+flowchart TB
+    student["<b>Student</b><br/>Keeps track of money"]
+    app["<b>Student Budget App</b><br/>Shows how much money is left"]
+    azure["<b>Azure</b><br/>Runs the API and database"]
+    student -- "uses" --> app
+    app -- "runs on" --> azure

@@ -1,0 +1,5 @@
+flowchart LR
+    dev["Developer"] -- "push" --> gh["GitHub"]
+    gh --> actions["GitHub Actions<br/>build + test"]
+    actions -- "Docker image" --> acr["Container Registry"]
+    acr --> aca["Container Apps<br/>(the API)"]
