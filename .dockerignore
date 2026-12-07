@@ -6,3 +6,9 @@
 .env
 StudentBudgetApp.Mobile
 StudentBudgetApp.Tests
+# Plain entries for az acr build, which does not understand **/ for top-level folders
+.vs
+StudentBudgetApp.Api/bin
+StudentBudgetApp.Api/obj
+StudentBudgetApp.Core/bin
+StudentBudgetApp.Core/obj

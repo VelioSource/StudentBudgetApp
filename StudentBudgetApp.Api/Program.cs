@@ -7,8 +7,16 @@ using Microsoft.IdentityModel.Tokens;
 using StudentBudgetApp.Api.Data;
 using StudentBudgetApp.Api.Repositories;
 using StudentBudgetApp.Api.Services;
+using Azure.Identity;
 
 var builder = WebApplication.CreateBuilder(args);
+// Design 1: in Azure the API reads its secrets from Key Vault at start-up
+string? keyVaultUri = builder.Configuration["KeyVaultUri"];
+
+if (!string.IsNullOrEmpty(keyVaultUri))
+{
+    builder.Configuration.AddAzureKeyVault(new Uri(keyVaultUri), new DefaultAzureCredential());
+}
 
 // Structured logging as JSON (Design 3.1)
 builder.Logging.ClearProviders();
