@@ -116,3 +116,67 @@ Authorization: Bearer {{login.response.body.$.token}}
 ### Get it again (expected: 404 "This expense no longer exists")
 GET {{baseUrl}}/api/expenses/1
 Authorization: Bearer {{login.response.body.$.token}}
+
+### Allowance, repeating from last month (expected: 201)
+POST {{baseUrl}}/api/incomes
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "source": "Allowance",
+  "amount": 600,
+  "startMonth": "2026-11-01",
+  "isRepeating": true
+}
+
+### Student job, one-off this month (expected: 201)
+POST {{baseUrl}}/api/incomes
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "source": "Student job",
+  "amount": 350,
+  "startMonth": "2026-12-01",
+  "isRepeating": false
+}
+
+### Rent, repeating from last month (expected: 201, note the id)
+POST {{baseUrl}}/api/fixed-costs
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Rent",
+  "amount": 450,
+  "startMonth": "2026-11-01",
+  "isRepeating": true
+}
+
+### Dashboard (expected: 200 with budget numbers and categories)
+GET {{baseUrl}}/api/dashboard
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Change rent to 470 (BR-13) - put the rent id in the URL
+PUT {{baseUrl}}/api/fixed-costs/1
+Authorization: Bearer {{login.response.body.$.token}}
+Content-Type: application/json
+
+{
+  "name": "Rent",
+  "amount": 470,
+  "startMonth": "2026-11-01",
+  "isRepeating": true
+}
+
+### November still has rent 450
+GET {{baseUrl}}/api/fixed-costs?month=2026-11
+Authorization: Bearer {{login.response.body.$.token}}
+
+### December has rent 470
+GET {{baseUrl}}/api/fixed-costs?month=2026-12
+Authorization: Bearer {{login.response.body.$.token}}
+
+### Incomes this month (expected: total 950)
+GET {{baseUrl}}/api/incomes
+Authorization: Bearer {{login.response.body.$.token}}

@@ -16,4 +16,9 @@ public static class MonthHelper
 
         return DateTime.TryParseExact(text, "yyyy-MM", CultureInfo.InvariantCulture, DateTimeStyles.None, out month);
     }
+
+    public static DateTime FirstOfMonth(DateTime date)
+    {
+        return new DateTime(date.Year, date.Month, 1);
+    }
 }
