@@ -1,0 +1,27 @@
+services:
+
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "${SQL_PASSWORD}"
+    ports:
+      - "14330:1433"
+    volumes:
+      - sqldata:/var/opt/mssql
+
+  api:
+    build:
+      context: .
+      dockerfile: StudentBudgetApp.Api/Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=StudentBudgetDb;User Id=sa;Password=${SQL_PASSWORD};TrustServerCertificate=True"
+      Jwt__Key: "${JWT_KEY}"
+    depends_on:
+      - db
+    restart: on-failure
+
+volumes:
+  sqldata:

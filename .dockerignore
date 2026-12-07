@@ -1,0 +1,8 @@
+**/bin
+**/obj
+**/.vs
+**/*.user
+.git
+.env
+StudentBudgetApp.Mobile
+StudentBudgetApp.Tests
