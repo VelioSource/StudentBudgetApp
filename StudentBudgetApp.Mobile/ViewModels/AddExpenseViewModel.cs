@@ -11,7 +11,7 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
 {
     private readonly IDataStore _dataStore;
 
-    // 0 when adding a new expense, the id of the expense when editing
+    // 0 when adding a new expense, the id of the expense when editing a
     private int _expenseId;
 
     public AddExpenseViewModel(IDataStore dataStore)
