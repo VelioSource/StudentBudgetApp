@@ -13,9 +13,11 @@ public partial class LoginPage : ContentPage
         BindingContext = viewModel;
     }
 
-    protected override async void OnAppearing()
+    protected override void OnAppearing()
     {
         base.OnAppearing();
-        await _viewModel.CheckLoggedInCommand.ExecuteAsync(null);
+
+        // Wait until the app has finished starting, then check the login
+        Dispatcher.Dispatch(async () => await _viewModel.CheckLoggedInCommand.ExecuteAsync(null));
     }
 }

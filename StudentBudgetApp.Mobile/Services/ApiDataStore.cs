@@ -1,4 +1,5 @@
-﻿using System.Net;
+﻿using System.Globalization;
+using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
@@ -141,9 +142,10 @@ public class ApiDataStore : IDataStore
     {
         return await GetAsync<Expense>("api/expenses/" + id);
     }
-
+    //send a POST request to the API to add a new expense, and return true if it was successful
     public async Task<bool> AddExpenseAsync(Expense expense)
     {
+        //toBody converts the expense object to a JSON object that can be sent in the request body
         return await SendAsync(HttpMethod.Post, "api/expenses", ToBody(expense));
     }
 
@@ -224,19 +226,21 @@ public class ApiDataStore : IDataStore
         {
             amount = expense.Amount,
             category = expense.Category,
-            date = expense.Date,
+            date = expense.Date.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
             note = expense.Note
         };
     }
 
     private static object ToBody(BudgetItem item)
     {
+        string startMonth = item.StartMonth.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+
         if (item.IsIncome)
         {
-            return new { source = item.Name, amount = item.Amount, startMonth = item.StartMonth, isRepeating = item.IsRepeating };
+            return new { source = item.Name, amount = item.Amount, startMonth = startMonth, isRepeating = item.IsRepeating };
         }
 
-        return new { name = item.Name, amount = item.Amount, startMonth = item.StartMonth, isRepeating = item.IsRepeating };
+        return new { name = item.Name, amount = item.Amount, startMonth = startMonth, isRepeating = item.IsRepeating };
     }
 
     private async Task<string?> GetTokenAsync()

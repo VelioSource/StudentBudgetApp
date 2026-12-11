@@ -5,7 +5,7 @@ using StudentBudgetApp.Api.Services;
 using StudentBudgetApp.Core;
 
 namespace StudentBudgetApp.Api.Controllers;
-
+//turns this class into a controller that can handle HTTP requests and responses.
 [ApiController]
 [Route("api/expenses")]
 public class ExpensesController : ControllerBase
@@ -43,7 +43,8 @@ public class ExpensesController : ControllerBase
 
         return Ok(expense);
     }
-
+    // POST /api/expenses 
+    //httppost indicates that this method will handle http post requests.
     [HttpPost]
     public async Task<ActionResult<ExpenseResponse>> Create(ExpenseRequest request)
     {
@@ -53,9 +54,9 @@ public class ExpensesController : ControllerBase
         {
             return ValidationErrors(errors);
         }
-
+        // Create the expense and return a 201 Created response with the location of the new resource.
         ExpenseResponse expense = await _expenseService.CreateAsync(User.GetUserId(), request);
-
+       
         return CreatedAtAction(nameof(GetById), new { id = expense.Id }, expense);
     }
 

@@ -20,7 +20,7 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
     }
 
     public DateTime MaxDate => AppDate.Today;
-
+    //from name creates a public property with a getter and setter, and raises the PropertyChanged event when the value changes
     [ObservableProperty]
     private string pageTitle = "Add expense";
 
@@ -75,7 +75,7 @@ public partial class AddExpenseViewModel : ObservableObject, IQueryAttributable
         SelectedCategory = category;
         CategoryError = "";
     }
-
+    // relay command is a command that can be bound to a button in the UI, and it will execute the method when the button is clicked
     [RelayCommand]
     private async Task Save()
     {

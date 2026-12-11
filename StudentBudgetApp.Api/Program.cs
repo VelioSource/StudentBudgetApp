@@ -1,5 +1,4 @@
-using System.Text;
-using System.Text.Json.Serialization;
+using Azure.Identity;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -7,7 +6,9 @@ using Microsoft.IdentityModel.Tokens;
 using StudentBudgetApp.Api.Data;
 using StudentBudgetApp.Api.Repositories;
 using StudentBudgetApp.Api.Services;
-using Azure.Identity;
+using System;
+using System.Text;
+using System.Text.Json.Serialization;
 
 var builder = WebApplication.CreateBuilder(args);
 // Design 1: in Azure the API reads its secrets from Key Vault at start-up
@@ -94,12 +95,13 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi().AllowAnonymous();
 }
-
+//make sure it is https
 app.UseHttpsRedirection();
-
+//read the token, if there is one
 app.UseAuthentication();
+//is this person allowed?
 app.UseAuthorization();
-
+//send it to the right controller
 app.MapControllers();
 
 app.Run();

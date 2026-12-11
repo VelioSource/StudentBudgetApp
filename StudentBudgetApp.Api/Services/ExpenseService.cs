@@ -67,7 +67,7 @@ public class ExpenseService : IExpenseService
 
         return ToResponse(expense);
     }
-
+    // Create a new expense for the specified user and return the created expense response.
     public async Task<ExpenseResponse> CreateAsync(int userId, ExpenseRequest request)
     {
         Expense expense = new Expense();

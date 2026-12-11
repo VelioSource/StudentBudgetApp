@@ -37,7 +37,7 @@ public class ExpenseRepository : IExpenseRepository
     {
         return await _db.Expenses.FirstOrDefaultAsync(e => e.Id == id && e.UserId == userId);
     }
-
+    // Adds a new expense to the database and saves the changes asynchronously.
     public async Task AddAsync(Expense expense)
     {
         _db.Expenses.Add(expense);
